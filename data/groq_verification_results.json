@@ -1,0 +1,101 @@
+{
+  "appeal": {
+    "body": {
+      "appeal_received": true,
+      "content_id": "cebd855f-3ad9-4c21-9271-f6fc1bc7693f",
+      "message": "Your appeal was received and the content is now under review.",
+      "status": "under_review"
+    },
+    "status_code": 200
+  },
+  "appeals_queue_count": 1,
+  "checks": {
+    "all_labels_match_catalog": true,
+    "all_required_label_categories_seen": true,
+    "all_submission_requests_ok": true,
+    "appeal_in_queue": true,
+    "appeal_under_review": true,
+    "audit_has_submission_and_appeal": true,
+    "groq_used": true,
+    "health_ok": true,
+    "rate_limit_triggered": true
+  },
+  "groq_key_present": true,
+  "health": {
+    "body": {
+      "status": "ok"
+    },
+    "status_code": 200
+  },
+  "labels_seen": [
+    "likely_ai",
+    "likely_human",
+    "uncertain"
+  ],
+  "log_entry_count": 4,
+  "log_event_types": [
+    "appeal_received",
+    "submission_classified"
+  ],
+  "rate_limit_status_codes": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    429,
+    429
+  ],
+  "semantic_sources_seen": [
+    "groq"
+  ],
+  "submissions": {
+    "ai_disclosure": {
+      "ai_probability": 0.795,
+      "attribution": "likely_ai",
+      "confidence": 0.59,
+      "content_id": "cebd855f-3ad9-4c21-9271-f6fc1bc7693f",
+      "label_matches_catalog": true,
+      "semantic_source": "groq",
+      "signal_scores": {
+        "lexical_markers": 0.81,
+        "semantic": 1.0,
+        "stylometry": 0.31
+      },
+      "status_code": 200
+    },
+    "clearly_human": {
+      "ai_probability": 0.147,
+      "attribution": "likely_human",
+      "confidence": 0.706,
+      "content_id": "0ba90a19-dd04-4d68-bd6c-5ff548c2309a",
+      "label_matches_catalog": true,
+      "semantic_source": "groq",
+      "signal_scores": {
+        "lexical_markers": 0.0,
+        "semantic": 0.2,
+        "stylometry": 0.126
+      },
+      "status_code": 200
+    },
+    "formal_borderline": {
+      "ai_probability": 0.586,
+      "attribution": "uncertain",
+      "confidence": 0.172,
+      "content_id": "3466967b-353a-4e55-893c-0afa29dbb5f5",
+      "label_matches_catalog": true,
+      "semantic_source": "groq",
+      "signal_scores": {
+        "lexical_markers": 0.46,
+        "semantic": 0.7,
+        "stylometry": 0.407
+      },
+      "status_code": 200
+    }
+  }
+}

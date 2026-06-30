@@ -1,0 +1,834 @@
+{
+  "31c199aa-99cd-43b7-89ce-d49eee528042": {
+    "appeals": [],
+    "content_id": "31c199aa-99cd-43b7-89ce-d49eee528042",
+    "created_at": "2026-06-30T21:14:26.063489Z",
+    "creator_id": "ratelimit-test",
+    "decision": {
+      "ai_probability": 0.307,
+      "attribution": "uncertain",
+      "confidence": 0.386,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 0,
+            "personal_detail_count": 0,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.46,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text is brief and lacks distinctive features, but its formal tone and purpose statement are consistent with human-generated content.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 11,
+            "punctuation_per_100_words": 0.0,
+            "sentence_count": 1,
+            "sentence_length_cv": 0.0,
+            "sentence_length_stddev": 0.0,
+            "type_token_ratio": 1.0,
+            "uppercase_words": 0,
+            "word_count": 11
+          },
+          "name": "stylometry",
+          "score": 0.45,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "This is a test submission for rate limit testing purposes only.",
+    "updated_at": "2026-06-30T21:14:26.063489Z"
+  },
+  "4cd14c3c-eccf-4de2-9188-47d15b9d11e5": {
+    "appeals": [],
+    "content_id": "4cd14c3c-eccf-4de2-9188-47d15b9d11e5",
+    "created_at": "2026-06-30T21:14:27.376502Z",
+    "creator_id": "ratelimit-test",
+    "decision": {
+      "ai_probability": 0.307,
+      "attribution": "uncertain",
+      "confidence": 0.386,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 0,
+            "personal_detail_count": 0,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.46,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text is brief and lacks distinctive features, but its formal tone and purpose statement are consistent with human-generated content.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 11,
+            "punctuation_per_100_words": 0.0,
+            "sentence_count": 1,
+            "sentence_length_cv": 0.0,
+            "sentence_length_stddev": 0.0,
+            "type_token_ratio": 1.0,
+            "uppercase_words": 0,
+            "word_count": 11
+          },
+          "name": "stylometry",
+          "score": 0.45,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "This is a test submission for rate limit testing purposes only.",
+    "updated_at": "2026-06-30T21:14:27.376502Z"
+  },
+  "66f7b5cf-a2e6-4481-99ef-dbb470abfb66": {
+    "appeals": [
+      {
+        "appeal_id": "53732c84-2879-4f4a-8933-fb26fe0ec72d",
+        "created_at": "2026-06-30T21:14:24.879451Z",
+        "creator_reasoning": "I wrote this myself from personal research notes. The formal style is intentional, and I can provide drafts if needed."
+      }
+    ],
+    "content_id": "66f7b5cf-a2e6-4481-99ef-dbb470abfb66",
+    "created_at": "2026-06-30T21:14:23.328647Z",
+    "creator_id": "clearly_ai-creator",
+    "decision": {
+      "ai_probability": 0.63,
+      "attribution": "uncertain",
+      "confidence": 0.26,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 8,
+            "human_marker_count": 1,
+            "personal_detail_count": 0,
+            "transition_count": 1
+          },
+          "name": "lexical_markers",
+          "score": 0.9,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text features formal, polished language and a structured argument, which could be indicative of AI-generated writing, but it also lacks overly repetitive or formulaic patterns, making it possible that a human author wrote it in a formal tone.",
+          "score": 0.7,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 14.33,
+            "punctuation_per_100_words": 4.65,
+            "sentence_count": 3,
+            "sentence_length_cv": 0.379,
+            "sentence_length_stddev": 5.44,
+            "type_token_ratio": 0.884,
+            "uppercase_words": 1,
+            "word_count": 43
+          },
+          "name": "stylometry",
+          "score": 0.284,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "under_review",
+    "text": "Artificial intelligence represents a transformative paradigm shift in modern society. It is important to note that while the benefits of AI are numerous, it is equally essential to consider the ethical implications. Furthermore, stakeholders across various sectors must collaborate to ensure responsible deployment.",
+    "updated_at": "2026-06-30T21:14:24.879451Z"
+  },
+  "7315af71-6a63-4e1e-9637-1cd302d35065": {
+    "appeals": [],
+    "content_id": "7315af71-6a63-4e1e-9637-1cd302d35065",
+    "created_at": "2026-06-30T21:14:24.875939Z",
+    "creator_id": "edited_ai_borderline-creator",
+    "decision": {
+      "ai_probability": 0.258,
+      "attribution": "likely_human",
+      "confidence": 0.484,
+      "label": "Human attribution notice: This submission shows strong signs of human-written work. We are labeling it as likely human-written with high confidence, while acknowledging that no detector is perfect.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 1,
+            "personal_detail_count": 1,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.37,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text appears to be a personal reflection with a balanced and nuanced perspective, which is more typical of human writing. The language is straightforward and lacks the overly formal or repetitive patterns often seen in AI-generated content.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 13,
+            "punctuation_per_100_words": 7.69,
+            "sentence_count": 3,
+            "sentence_length_cv": 0.382,
+            "sentence_length_stddev": 4.97,
+            "type_token_ratio": 0.897,
+            "uppercase_words": 0,
+            "word_count": 39
+          },
+          "name": "stylometry",
+          "score": 0.318,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "I've been thinking a lot about remote work lately. There are genuine tradeoffs - flexibility and no commute on one side, isolation and blurred work-life boundaries on the other. Studies show productivity varies widely by individual and role type.",
+    "updated_at": "2026-06-30T21:14:24.875939Z"
+  },
+  "7ec1bfb5-a503-473e-982c-b85a1a9c4306": {
+    "appeals": [],
+    "content_id": "7ec1bfb5-a503-473e-982c-b85a1a9c4306",
+    "created_at": "2026-06-30T21:14:26.607489Z",
+    "creator_id": "ratelimit-test",
+    "decision": {
+      "ai_probability": 0.307,
+      "attribution": "uncertain",
+      "confidence": 0.386,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 0,
+            "personal_detail_count": 0,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.46,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text is brief and lacks distinctive features, but its formal tone and purpose statement are consistent with human-generated content.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 11,
+            "punctuation_per_100_words": 0.0,
+            "sentence_count": 1,
+            "sentence_length_cv": 0.0,
+            "sentence_length_stddev": 0.0,
+            "type_token_ratio": 1.0,
+            "uppercase_words": 0,
+            "word_count": 11
+          },
+          "name": "stylometry",
+          "score": 0.45,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "This is a test submission for rate limit testing purposes only.",
+    "updated_at": "2026-06-30T21:14:26.607489Z"
+  },
+  "8967607b-558b-40c8-98db-65d457c9ac63": {
+    "appeals": [],
+    "content_id": "8967607b-558b-40c8-98db-65d457c9ac63",
+    "created_at": "2026-06-30T21:14:26.917179Z",
+    "creator_id": "ratelimit-test",
+    "decision": {
+      "ai_probability": 0.307,
+      "attribution": "uncertain",
+      "confidence": 0.386,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 0,
+            "personal_detail_count": 0,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.46,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text is brief and lacks distinctive features, but its formal and straightforward style does not strongly indicate AI generation.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 11,
+            "punctuation_per_100_words": 0.0,
+            "sentence_count": 1,
+            "sentence_length_cv": 0.0,
+            "sentence_length_stddev": 0.0,
+            "type_token_ratio": 1.0,
+            "uppercase_words": 0,
+            "word_count": 11
+          },
+          "name": "stylometry",
+          "score": 0.45,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "This is a test submission for rate limit testing purposes only.",
+    "updated_at": "2026-06-30T21:14:26.917179Z"
+  },
+  "96395785-258b-4162-90c2-24077c612892": {
+    "appeals": [],
+    "content_id": "96395785-258b-4162-90c2-24077c612892",
+    "created_at": "2026-06-30T21:14:25.228360Z",
+    "creator_id": "ratelimit-test",
+    "decision": {
+      "ai_probability": 0.307,
+      "attribution": "uncertain",
+      "confidence": 0.386,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 0,
+            "personal_detail_count": 0,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.46,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text is brief and lacks distinctive features, but its formal tone and purpose statement are consistent with human-generated content.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 11,
+            "punctuation_per_100_words": 0.0,
+            "sentence_count": 1,
+            "sentence_length_cv": 0.0,
+            "sentence_length_stddev": 0.0,
+            "type_token_ratio": 1.0,
+            "uppercase_words": 0,
+            "word_count": 11
+          },
+          "name": "stylometry",
+          "score": 0.45,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "This is a test submission for rate limit testing purposes only.",
+    "updated_at": "2026-06-30T21:14:25.228360Z"
+  },
+  "a09413c4-88e1-4366-a0a2-344c235a5715": {
+    "appeals": [],
+    "content_id": "a09413c4-88e1-4366-a0a2-344c235a5715",
+    "created_at": "2026-06-30T21:14:23.795379Z",
+    "creator_id": "clearly_human-creator",
+    "decision": {
+      "ai_probability": 0.147,
+      "attribution": "likely_human",
+      "confidence": 0.706,
+      "label": "Human attribution notice: This submission shows strong signs of human-written work. We are labeling it as likely human-written with high confidence, while acknowledging that no detector is perfect.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 8,
+            "personal_detail_count": 6,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.0,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text features informal language, colloquial expressions, and personal opinions, which are more characteristic of human writing, particularly in casual online reviews.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 11,
+            "punctuation_per_100_words": 1.82,
+            "sentence_count": 5,
+            "sentence_length_cv": 0.611,
+            "sentence_length_stddev": 6.72,
+            "type_token_ratio": 0.873,
+            "uppercase_words": 1,
+            "word_count": 55
+          },
+          "name": "stylometry",
+          "score": 0.126,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "ok so i finally tried that new ramen place downtown and honestly? underwhelming. the broth was fine but they put WAY too much sodium in it and i was thirsty for like three hours after. my friend got the spicy version and said it was better. probably won't go back unless someone drags me there",
+    "updated_at": "2026-06-30T21:14:23.795379Z"
+  },
+  "a1c00fe6-aee1-4908-b35c-1a6e22cc709e": {
+    "appeals": [],
+    "content_id": "a1c00fe6-aee1-4908-b35c-1a6e22cc709e",
+    "created_at": "2026-06-30T21:14:28.279204Z",
+    "creator_id": "ratelimit-test",
+    "decision": {
+      "ai_probability": 0.307,
+      "attribution": "uncertain",
+      "confidence": 0.386,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 0,
+            "personal_detail_count": 0,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.46,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text is brief and lacks distinctive features, but its formal tone and purpose statement are consistent with human-generated content.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 11,
+            "punctuation_per_100_words": 0.0,
+            "sentence_count": 1,
+            "sentence_length_cv": 0.0,
+            "sentence_length_stddev": 0.0,
+            "type_token_ratio": 1.0,
+            "uppercase_words": 0,
+            "word_count": 11
+          },
+          "name": "stylometry",
+          "score": 0.45,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "This is a test submission for rate limit testing purposes only.",
+    "updated_at": "2026-06-30T21:14:28.279204Z"
+  },
+  "a7f556a1-d368-4f25-8a56-8c6a3c70562c": {
+    "appeals": [],
+    "content_id": "a7f556a1-d368-4f25-8a56-8c6a3c70562c",
+    "created_at": "2026-06-30T21:14:24.310890Z",
+    "creator_id": "formal_borderline-creator",
+    "decision": {
+      "ai_probability": 0.586,
+      "attribution": "uncertain",
+      "confidence": 0.172,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 0,
+            "personal_detail_count": 0,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.46,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text features formal, academic language and structure, which could be indicative of AI-generated content, but it is also consistent with human-written scholarly writing.",
+          "score": 0.7,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 21.5,
+            "punctuation_per_100_words": 0.0,
+            "sentence_count": 2,
+            "sentence_length_cv": 0.256,
+            "sentence_length_stddev": 5.5,
+            "type_token_ratio": 0.86,
+            "uppercase_words": 0,
+            "word_count": 43
+          },
+          "name": "stylometry",
+          "score": 0.407,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "The relationship between monetary policy and asset price inflation has been extensively studied in the literature. Central banks face a fundamental tension between their mandate for price stability and the unintended consequences of prolonged low interest rates on equity and real estate valuations.",
+    "updated_at": "2026-06-30T21:14:24.310890Z"
+  },
+  "aa2e840f-7b70-43d5-bb0a-9d21d3b2540f": {
+    "appeals": [],
+    "content_id": "aa2e840f-7b70-43d5-bb0a-9d21d3b2540f",
+    "created_at": "2026-06-30T21:14:28.594354Z",
+    "creator_id": "ratelimit-test",
+    "decision": {
+      "ai_probability": 0.307,
+      "attribution": "uncertain",
+      "confidence": 0.386,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 0,
+            "personal_detail_count": 0,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.46,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text is brief and lacks distinctive features, but its formal tone and purpose statement are consistent with human-generated content.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 11,
+            "punctuation_per_100_words": 0.0,
+            "sentence_count": 1,
+            "sentence_length_cv": 0.0,
+            "sentence_length_stddev": 0.0,
+            "type_token_ratio": 1.0,
+            "uppercase_words": 0,
+            "word_count": 11
+          },
+          "name": "stylometry",
+          "score": 0.45,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "This is a test submission for rate limit testing purposes only.",
+    "updated_at": "2026-06-30T21:14:28.594354Z"
+  },
+  "c4cd11f6-88dd-4128-9139-c922de464797": {
+    "appeals": [],
+    "content_id": "c4cd11f6-88dd-4128-9139-c922de464797",
+    "created_at": "2026-06-30T21:14:25.710264Z",
+    "creator_id": "ratelimit-test",
+    "decision": {
+      "ai_probability": 0.307,
+      "attribution": "uncertain",
+      "confidence": 0.386,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 0,
+            "personal_detail_count": 0,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.46,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text is brief and lacks distinctive features, but its formal tone and purpose statement are consistent with human-generated content.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 11,
+            "punctuation_per_100_words": 0.0,
+            "sentence_count": 1,
+            "sentence_length_cv": 0.0,
+            "sentence_length_stddev": 0.0,
+            "type_token_ratio": 1.0,
+            "uppercase_words": 0,
+            "word_count": 11
+          },
+          "name": "stylometry",
+          "score": 0.45,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "This is a test submission for rate limit testing purposes only.",
+    "updated_at": "2026-06-30T21:14:25.710264Z"
+  },
+  "df03c503-ac66-4867-85f6-833e09326807": {
+    "appeals": [],
+    "content_id": "df03c503-ac66-4867-85f6-833e09326807",
+    "created_at": "2026-06-30T21:14:27.812198Z",
+    "creator_id": "ratelimit-test",
+    "decision": {
+      "ai_probability": 0.307,
+      "attribution": "uncertain",
+      "confidence": 0.386,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 0,
+            "personal_detail_count": 0,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.46,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text is brief and lacks distinctive features, but its formal tone and purpose statement are consistent with human-generated content.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 11,
+            "punctuation_per_100_words": 0.0,
+            "sentence_count": 1,
+            "sentence_length_cv": 0.0,
+            "sentence_length_stddev": 0.0,
+            "type_token_ratio": 1.0,
+            "uppercase_words": 0,
+            "word_count": 11
+          },
+          "name": "stylometry",
+          "score": 0.45,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "This is a test submission for rate limit testing purposes only.",
+    "updated_at": "2026-06-30T21:14:27.812198Z"
+  },
+  "fd4a0625-0f17-4309-9d2a-d3201bd9c659": {
+    "appeals": [],
+    "content_id": "fd4a0625-0f17-4309-9d2a-d3201bd9c659",
+    "created_at": "2026-06-30T21:14:29.052265Z",
+    "creator_id": "ratelimit-test",
+    "decision": {
+      "ai_probability": 0.307,
+      "attribution": "uncertain",
+      "confidence": 0.386,
+      "label": "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal.",
+      "signals": {
+        "lexical_markers": {
+          "features": {
+            "ai_marker_count": 0,
+            "human_marker_count": 0,
+            "personal_detail_count": 0,
+            "transition_count": 0
+          },
+          "name": "lexical_markers",
+          "score": 0.46,
+          "source": "heuristic"
+        },
+        "semantic": {
+          "model": "llama-3.3-70b-versatile",
+          "name": "semantic",
+          "rationale": "The text is brief and lacks distinctive features, but its formal tone and purpose statement are consistent with human-generated content.",
+          "score": 0.2,
+          "source": "groq"
+        },
+        "stylometry": {
+          "features": {
+            "avg_sentence_length": 11,
+            "punctuation_per_100_words": 0.0,
+            "sentence_count": 1,
+            "sentence_length_cv": 0.0,
+            "sentence_length_stddev": 0.0,
+            "type_token_ratio": 1.0,
+            "uppercase_words": 0,
+            "word_count": 11
+          },
+          "name": "stylometry",
+          "score": 0.45,
+          "source": "heuristic"
+        }
+      },
+      "thresholds": {
+        "likely_ai_at_or_above": 0.78,
+        "likely_human_at_or_below": 0.28
+      },
+      "weights": {
+        "lexical_markers": 0.17,
+        "semantic": 0.58,
+        "stylometry": 0.25
+      }
+    },
+    "status": "classified",
+    "text": "This is a test submission for rate limit testing purposes only.",
+    "updated_at": "2026-06-30T21:14:29.052265Z"
+  }
+}
