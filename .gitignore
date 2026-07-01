@@ -1,6 +1,6 @@
 .venv/
+data/groq_verification_store/
 __pycache__/
 *.pyc
 .env
 .DS_Store
-

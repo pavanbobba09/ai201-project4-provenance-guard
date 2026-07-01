@@ -1,243 +1,244 @@
-# Provenance Guard Planning
+# Provenance Guard — Planning
 
-## Problem Summary
+## 1. Overview
 
-Provenance Guard is a backend service for creative writing platforms. It accepts a text submission, evaluates whether the writing appears AI-generated or human-written, returns a confidence-aware transparency label, records the decision in an audit log, and lets creators appeal a classification.
+Provenance Guard is a backend service for creative writing platforms. A creator submits text;
+the system decides whether the writing reads as **AI-generated**, **human-written**, or
+**uncertain**, attaches a confidence-aware transparency label, records the decision in an audit
+log, and lets the creator appeal.
 
-False positives are more harmful than false negatives in this setting because incorrectly labeling a human writer as AI-generated can damage trust and attribution. The system therefore requires stronger evidence before returning a high-confidence AI label.
+**Core design principle — asymmetric error cost.** On a writing platform, falsely labeling a
+human's work as AI (a false positive) is more damaging than missing some AI content (a false
+negative). Every threshold and weighting choice below favors *not* accusing a human unless the
+evidence is strong.
 
-## Architecture
+---
+
+## 2. Architecture
 
 ```text
-Submission flow
+SUBMISSION FLOW
 
-Client
-  |
-  | POST /submit { text, creator_id }
-  v
-Flask API
-  |
-  | raw text
-  v
-Detection pipeline
-  |
-  |--> Signal 1: semantic classifier
-  |       Groq LLM score when GROQ_API_KEY is present
-  |       deterministic local fallback when no API key is configured
-  |
-  |--> Signal 2: stylometric heuristics
-  |       sentence variance, vocabulary diversity, punctuation density
-  |
-  |--> Signal 3: lexical marker scan
-          repeated AI-like phrases and personal/casual markers
-  |
-  | individual signal scores
-  v
-Confidence scorer
-  |
-  | combined AI probability + confidence
-  v
-Transparency label generator
-  |
-  | attribution result + label text
-  v
-Audit log + content store
-  |
-  | structured log entry
-  v
-JSON response
+  Client
+    │  POST /submit { text, creator_id }
+    ▼
+  Flask API ───────────── validate text + creator_id
+    │  raw text
+    ▼
+  Detection pipeline
+    │
+    ├─▶ Signal 1  Semantic classifier    → score 0–1   (Groq LLM, or local fallback)
+    ├─▶ Signal 2  Stylometric heuristics  → score 0–1   (sentence/vocab/punctuation stats)
+    └─▶ Signal 3  Lexical marker scan      → score 0–1   (AI vs. human phrase counts)
+    │  three signal scores
+    ▼
+  Confidence scorer ──── weighted blend → ai_probability + confidence
+    │  ai_probability
+    ▼
+  Label generator ────── threshold map → attribution + label text
+    │  decision
+    ▼
+  Content store + audit log ── persist record, append JSONL entry
+    │
+    ▼
+  JSON response { content_id, attribution, ai_probability, confidence, label, signals }
 
 
-Appeal flow
+APPEAL FLOW
 
-Client
-  |
-  | POST /appeal { content_id, creator_reasoning }
-  v
-Flask API
-  |
-  | original content record + appeal reasoning
-  v
-Content status update
-  |
-  | status = under_review
-  v
-Audit log
-  |
-  | appeal entry linked to original decision
-  v
-JSON confirmation
+  Client
+    │  POST /appeal { content_id, creator_reasoning }
+    ▼
+  Flask API ───────────── validate, look up content_id
+    │  original record + reasoning
+    ▼
+  Status update ──────── status = under_review, attach reasoning
+    │
+    ▼
+  Audit log ──────────── append appeal entry linked to original decision
+    │
+    ▼
+  JSON confirmation { content_id, status: under_review, appeal_received }
 ```
 
-The submission flow starts with `POST /submit`, validates the creator and text, runs independent detection signals, combines their scores into a single AI probability, maps that score to a user-facing label, stores the content state, writes an audit entry, and returns the decision. The appeal flow starts with `POST /appeal`, checks that the content exists, records the creator's reasoning, changes the content status to `under_review`, writes a linked audit entry, and returns confirmation.
+**Submission narrative.** `POST /submit` validates input, runs three independent signals,
+blends their scores into one `ai_probability`, maps that to an attribution and label, stores the
+record, writes an audit entry, and returns the decision.
 
-## API Surface
+**Appeal narrative.** `POST /appeal` confirms the content exists, records the creator's
+reasoning, flips status to `under_review`, writes a linked audit entry, and returns confirmation.
+No automated re-classification — a human reviewer handles the queue.
+
+---
+
+## 3. The Five Required Questions
+
+### Q1 — Detection signals
+
+Three signals, each measuring a different property of the text. Each returns a float `0.0–1.0`
+where higher = more AI-like.
+
+| # | Signal | Measures | Output | Blind spot |
+|---|--------|----------|--------|------------|
+| 1 | **Semantic classifier** | Holistic meaning + style coherence | `score` 0–1 + rationale + source | LLM is not ground truth; over-penalizes formal/academic/non-native prose |
+| 2 | **Stylometric heuristics** | Structure: sentence-length variance, type-token ratio, avg sentence length, punctuation density | `score` 0–1 + raw metrics | Poems, short text, technical writing distort the stats |
+| 3 | **Lexical marker scan** | Stock AI phrases vs. personal/casual human markers | `score` 0–1 + match counts | Trivially spoofed; never decides alone |
+
+Signal 1 uses Groq `llama-3.3-70b-versatile` when `GROQ_API_KEY` is set, else a deterministic
+local fallback so the project stays runnable for grading. Signals are genuinely distinct: one is
+**semantic**, one is **structural**, one is **lexical**.
+
+**Combination:** weighted sum →
+
+```text
+ai_probability = 0.58·semantic + 0.25·stylometry + 0.17·lexical
+```
+
+Semantic carries the most weight (most informative); lexical carries the least (easiest to fake).
+
+### Q2 — Uncertainty representation
+
+`ai_probability` is the blended 0–1 AI-likelihood. It maps to attribution by threshold:
+
+```text
+ai_probability >= 0.78  →  likely_ai
+ai_probability <= 0.28  →  likely_human
+otherwise               →  uncertain
+```
+
+The AI threshold (0.78) sits far above center while the human threshold (0.28) sits closer —
+this is the asymmetric-cost principle in action: we demand strong evidence before an AI label.
+
+**What 0.6 means:** mixed evidence leaning slightly AI, but *not enough to accuse* → stays
+`uncertain`. Only 0.78+ earns an AI label.
+
+A separate `confidence` field communicates strength to the user:
+
+```text
+confidence = abs(ai_probability - 0.5) * 2
+```
+
+So 0.5 → confidence 0.0 (genuine coin-flip), and 0.0 or 1.0 → confidence 1.0 (decisive).
+This keeps "which side" (attribution) separate from "how sure" (confidence).
+
+### Q3 — Transparency label design
+
+| Variant | Exact text |
+|---------|-----------|
+| **High-confidence AI** | "AI attribution notice: This submission shows strong signs of AI-generated writing. We are labeling it as likely AI-assisted with high confidence, and the creator may appeal if this is incorrect." |
+| **High-confidence human** | "Human attribution notice: This submission shows strong signs of human-written work. We are labeling it as likely human-written with high confidence, while acknowledging that no detector is perfect." |
+| **Uncertain** | "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal." |
+
+Every variant names a path to appeal or context — no label is a dead end for the creator.
+
+### Q4 — Appeals workflow
+
+- **Who:** any creator holding a `content_id`.
+- **What they provide:** `creator_reasoning` — why the call is wrong or what context to add.
+- **What the system does on receipt:**
+  1. Look up the original content record.
+  2. Append the reasoning to that record.
+  3. Change status `classified → under_review`.
+  4. Write an audit entry linked to the original `content_id`.
+  5. Return confirmation.
+- **What a reviewer sees in the queue (`GET /appeals`):** content ID, creator ID, original
+  attribution, AI probability, individual signal scores, current status, and appeal reasoning.
+- **Out of scope:** automated re-classification. Contested content is only logged and queued for
+  a human, as the spec requires.
+
+### Q5 — Anticipated edge cases
+
+1. **Repetitive simple poem** — low vocabulary diversity + uniform line length push the
+   stylometric signal toward AI even when human-written.
+2. **Formal academic prose** — polished transitions and abstract wording read AI-like to both
+   semantic and lexical signals.
+3. **Lightly edited AI draft with personal anecdotes** — semantic and lexical signals disagree,
+   landing it in `uncertain` (the honest answer).
+4. **Very short submissions** — too little evidence; stylometry scales its score toward 0.5
+   rather than overclaiming.
+
+---
+
+## 4. False-Positive Trace
+
+A human writer submits formal prose. Signals push `ai_probability` to ~0.70. Because 0.70 < 0.78,
+attribution is **uncertain**, not `likely_ai` — the cautious threshold prevents a false accusation.
+`confidence` is `abs(0.70-0.5)*2 = 0.40`, so the label honestly signals doubt. If the score *had*
+crossed 0.78, the AI label still invites appeal; the creator submits `POST /appeal` with reasoning,
+status flips to `under_review`, and a human reviewer takes over. The asymmetry is enforced in
+three places: threshold gap, confidence math, and an always-available appeal.
+
+---
+
+## 5. API Surface
 
 ### POST /submit
 
-Request:
-
 ```json
-{
-  "creator_id": "test-user-1",
-  "text": "A poem, short story excerpt, blog post, or other text submission."
-}
-```
+// request
+{ "creator_id": "test-user-1", "text": "A poem, story excerpt, or blog post." }
 
-Response:
-
-```json
+// response
 {
   "content_id": "uuid",
   "creator_id": "test-user-1",
+  "status": "classified",
   "attribution": "likely_ai | uncertain | likely_human",
   "ai_probability": 0.82,
   "confidence": 0.64,
   "label": "exact transparency label text",
-  "status": "classified",
-  "signals": {
-    "semantic": {},
-    "stylometry": {},
-    "lexical_markers": {}
-  }
+  "signals": { "semantic": {}, "stylometry": {}, "lexical_markers": {} }
 }
 ```
 
 ### POST /appeal
 
-Request:
-
 ```json
-{
-  "content_id": "uuid",
-  "creator_reasoning": "I wrote this myself and can provide drafts."
-}
-```
+// request
+{ "content_id": "uuid", "creator_reasoning": "I wrote this myself and can provide drafts." }
 
-Response:
-
-```json
-{
-  "content_id": "uuid",
-  "status": "under_review",
-  "appeal_received": true,
-  "message": "Your appeal was received and the content is now under review."
-}
+// response
+{ "content_id": "uuid", "status": "under_review", "appeal_received": true,
+  "message": "Your appeal was received and the content is now under review." }
 ```
 
 ### GET /log
 
-Returns the most recent structured audit entries:
+Returns recent structured audit entries: `{ "entries": [ ... ] }`. Optional `?limit=N`.
 
-```json
-{
-  "entries": []
-}
-```
+### GET /appeals
 
-## Detection Signals
+Returns the human-reviewer queue: all records with status `under_review`.
 
-### Signal 1: Semantic Classifier
+---
 
-Property measured: holistic semantic and stylistic coherence. When `GROQ_API_KEY` is configured, the service asks `llama-3.3-70b-versatile` to return a JSON score from 0.0 to 1.0 where 1.0 means the text strongly reads as AI-generated. If no API key is configured, the service uses a deterministic local fallback so the project remains testable.
+## 6. Stretch Feature — Ensemble Detection
 
-Why it may differ between human and AI writing: AI writing often uses broadly polished transitions, balanced paragraph structure, and generic explanatory framing. A semantic classifier can notice those patterns better than a single statistic.
+Required minimum is 2 signals; this build ships **3** (semantic, stylometry, lexical) with a
+documented weighting (0.58 / 0.25 / 0.17). Lexical gets the smallest weight because phrase
+matching is the most brittle and easiest to game; semantic gets the largest because it is the most
+informative single signal.
 
-Output: `score`, a float from 0.0 to 1.0, plus a short rationale and a `source` value of `groq` or `local_fallback`.
+---
 
-Blind spot: LLM judgments are not ground truth. They can over-penalize formal human writing, non-native English, or polished academic prose.
+## 7. AI Tool Plan
 
-### Signal 2: Stylometric Heuristics
+### M3 — Submission endpoint + first signal
+- **Provide:** Architecture, API Surface, Signal 1.
+- **Ask for:** Flask skeleton with `POST /submit`, input validation, semantic classifier function,
+  initial audit-log helper.
+- **Verify:** submit sample JSON → response has `content_id`, attribution, confidence; log entry
+  written.
 
-Property measured: measurable writing structure, including sentence length variation, vocabulary diversity, average sentence length, and punctuation density.
+### M4 — Second signal + confidence scoring
+- **Provide:** Detection Signals, Uncertainty Representation, Architecture.
+- **Ask for:** stylometric scoring function + weighted scorer.
+- **Verify:** four inputs (clear AI, clear human, formal borderline, edited AI) → scores vary
+  meaningfully; individual signal scores visible; confirm scorer matches the documented
+  thresholds (AI tools sometimes drift from the spec).
 
-Why it may differ between human and AI writing: generated text often has more even sentence lengths and a smoother vocabulary profile, while human writing is often more uneven, idiosyncratic, and punctuation-heavy.
-
-Output: `score`, a float from 0.0 to 1.0, plus the component metrics used to calculate it.
-
-Blind spot: poems, short submissions, technical writing, and highly edited human prose can distort these metrics.
-
-### Signal 3: Lexical Marker Scan
-
-Property measured: repeated AI-like framing phrases and human/casual markers. Examples of AI-like markers include "it is important to note", "furthermore", and "paradigm shift"; examples of human markers include first-person personal context, casual uncertainty, and irregular punctuation.
-
-Why it may differ between human and AI writing: generic AI output often leans on stock phrases, while personal human writing often includes concrete lived details and informal markers.
-
-Output: `score`, a float from 0.0 to 1.0, plus matched marker counts.
-
-Blind spot: this signal is easy to spoof and should never decide the classification alone.
-
-## Confidence Scoring
-
-Each signal returns an AI-likelihood score from 0.0 to 1.0. The scorer combines them into `ai_probability`.
-
-Weights:
-
-```text
-semantic classifier: 58%
-stylometric heuristics: 25%
-lexical marker scan: 17%
-```
-
-If Groq is unavailable, the semantic signal still returns a deterministic fallback score so the same weighting code can run locally. The response also exposes each signal's source so reviewers can see whether Groq was used.
-
-Thresholds:
-
-```text
-ai_probability >= 0.78 -> likely_ai
-ai_probability <= 0.28 -> likely_human
-otherwise -> uncertain
-```
-
-The AI threshold is intentionally higher than the human threshold is low because a false AI accusation is more harmful than letting some AI-assisted content remain uncertain. A score around 0.50 means the system has mixed evidence and should avoid a confident label. A score of 0.60 is still uncertain; a score of 0.95 is a strong likely-AI result.
-
-The `confidence` field is the distance from the uncertain middle, calculated as `abs(ai_probability - 0.5) * 2`. This means values near 0.0 are uncertain and values near 1.0 are strong classifications.
-
-## Transparency Label Design
-
-| Variant | Exact label text |
-| --- | --- |
-| High-confidence AI | "AI attribution notice: This submission shows strong signs of AI-generated writing. We are labeling it as likely AI-assisted with high confidence, and the creator may appeal if this is incorrect." |
-| High-confidence human | "Human attribution notice: This submission shows strong signs of human-written work. We are labeling it as likely human-written with high confidence, while acknowledging that no detector is perfect." |
-| Uncertain | "Attribution notice: We do not have enough evidence to confidently label this submission as AI-generated or human-written. Readers should treat the origin as uncertain, and the creator may provide context or appeal." |
-
-## Appeals Workflow
-
-Any creator with a `content_id` can submit an appeal. The appeal request must include `creator_reasoning`, which should explain why the classification is wrong or what additional context the reviewer should know.
-
-When an appeal is received, the system:
-
-1. Looks up the original content record.
-2. Appends the creator's reasoning to that record.
-3. Changes the content status from `classified` to `under_review`.
-4. Writes a structured audit entry linked to the original `content_id`.
-5. Returns a confirmation response.
-
-A human reviewer opening the queue would see the content ID, creator ID, original attribution, AI probability, individual signal scores, current status, and appeal reasoning.
-
-Automated re-classification is intentionally excluded because the assignment only requires contested content to be logged and placed under review.
-
-## Anticipated Edge Cases
-
-1. A short poem with repeated phrases may receive a high AI score from stylometry because repetition lowers vocabulary diversity and sentence variation.
-2. Formal human academic writing may look AI-like because it uses polished transitions, consistent sentence structure, and abstract wording.
-3. A lightly edited AI draft with personal anecdotes may land in the uncertain range because semantic and lexical signals disagree.
-4. Very short submissions provide too little evidence, so the stylometric signal should move toward uncertainty rather than overclaim.
-
-## Stretch Feature Plan
-
-I will implement ensemble detection by using three signals instead of the required two. The lexical marker signal receives a smaller weight than the semantic classifier because it adds useful evidence but is easier to manipulate than the semantic or stylometric signals.
-
-## AI Tool Plan
-
-### M3: Submission endpoint + first signal
-
-Spec sections to provide: Architecture, API Surface, and Signal 1. Ask the AI tool to generate a Flask skeleton with `POST /submit`, input validation, a semantic classifier function, and an initial audit log helper. Verify by submitting sample JSON and confirming a response with `content_id`, attribution, confidence fields, and a log entry.
-
-### M4: Second signal + confidence scoring
-
-Spec sections to provide: Detection Signals, Confidence Scoring, Architecture. Ask for stylometric scoring plus the weighted scorer. Verify with four inputs: clearly AI-like, clearly human-like, formal borderline, and lightly edited AI-like prose. Confirm the scores vary and that the individual signal outputs are visible.
-
-### M5: Production layer
-
-Spec sections to provide: Transparency Label Design, Appeals Workflow, API Surface, Architecture. Ask for label mapping, `POST /appeal`, rate limiting, and complete audit entries. Verify all three labels are reachable, appeal changes status to `under_review`, `GET /log` includes at least three entries, and rapid `/submit` calls trigger HTTP 429.
+### M5 — Production layer
+- **Provide:** Transparency Label Design, Appeals Workflow, API Surface, Architecture.
+- **Ask for:** label mapping, `POST /appeal`, rate limiting, complete audit entries.
+- **Verify:** all three labels reachable; appeal flips status to `under_review`; `GET /log` shows
+  ≥3 entries; rapid `/submit` calls return HTTP 429.
